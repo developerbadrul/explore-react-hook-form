@@ -1,24 +1,51 @@
+import { useForm } from "react-hook-form";
 import Field from "../components/Field";
 import FieldSet from "../components/FieldSet";
 
 
 const LoginForms = () => {
+
+    const {
+        register,
+        handleSubmit,
+        watch,
+        formState: { errors },
+    } = useForm();
+
+    const onSubmit = data => console.log(data);
+
+    // console.log(watch('password'));
+
+
+
     return (
         <div className="flex flex-col justify-center items-center">
-            <form>
+            <form onSubmit={handleSubmit(onSubmit)}>
                 <FieldSet label="Enter Login Details">
-                    <Field label="Email">
+                    <Field label="Email" error={errors.email}>
                         <input
-                            className={`p-2 border box-border w-75 rounded-md`}
+                            {...register("email", {
+                                required: "Email is Required"
+                            })}
+                            className={`p-2 border box-border w-75 rounded-md ${errors.email ? "border-red-600" : "border-gray-200"}`}
                             type="email"
                             name="email"
                             id="email"
                             placeholder="Enter email address"
                         />
                     </Field>
-                    <Field label="Password">
+                    <Field label="Password" error={errors.password}>
                         <input
-                            className={`p-2 border box-border w-75 rounded-md border-red-500"}`}
+                            {...register("password",
+                                {
+                                    required: "Password is required.",
+                                    minLength: {
+                                        value: 8,
+                                        message: "Your password must be at least 8 characters."
+                                    }
+
+                                })}
+                            className={`p-2 border box-border w-75 rounded-md ${errors.password ? "border-red-600" : "border-gray-200"}`}
                             type="password"
                             name="password"
                             id="password"
