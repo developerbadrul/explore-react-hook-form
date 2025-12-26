@@ -10,9 +10,27 @@ const LoginForms = () => {
         handleSubmit,
         watch,
         formState: { errors },
+        setError
     } = useForm();
 
-    const onSubmit = data => console.log(data);
+    const onSubmit = data => {
+        const user = {
+            email: "hello@gmail.com",
+            password: "12345678"
+        }
+
+        const found = data.email === user.email && data.password === user.password;
+        if (!found) {
+            setError("root.random", {
+                message: `User with email '${data.email}' is not found`,
+                type: "random"
+            })
+            return
+        }
+
+        console.log(data);
+        
+    }
 
     // console.log(watch('password'));
 
@@ -52,6 +70,7 @@ const LoginForms = () => {
                             placeholder="Enter Password"
                         />
                     </Field>
+                    <p className="text-red-600 font-bold m-1 p-1">{errors?.root?.random?.message}</p>
                     <Field>
                         <button className="text-md font-bold text-white cursor-pointer p-2 border rounded-lg bg-purple-500 m-auto">Login</button>
                     </Field>
