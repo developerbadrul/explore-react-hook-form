@@ -1,6 +1,7 @@
 import { useForm } from "react-hook-form";
 import Field from "../components/Field";
 import FieldSet from "../components/FieldSet";
+import { ROLE_PRESETS } from "./defaultValue";
 
 
 const LoginForms = () => {
@@ -8,12 +9,13 @@ const LoginForms = () => {
     const {
         register,
         handleSubmit,
-        watch,
         formState: { errors },
-        setError
+        setValue,
+        setError,
     } = useForm();
 
     const onSubmit = data => {
+
         const user = {
             email: "hello@gmail.com",
             password: "12345678"
@@ -29,17 +31,42 @@ const LoginForms = () => {
         }
 
         console.log(data);
-        
+
     }
 
-    // console.log(watch('password'));
+    const isDev = import.meta.env.VITE_APP_ENV === "development"
 
+    const handleRoleChange = e => {
+        const role = e.target.value;
 
+        if (!role) return
+
+        const preset = ROLE_PRESETS[role];
+
+        if (isDev && preset) {
+            setValue("email", preset.email, { shouldValidate: true })
+            setValue("password", preset.password, { shouldValidate: true })
+        }
+    }
 
     return (
         <div className="flex flex-col justify-center items-center">
             <form onSubmit={handleSubmit(onSubmit)}>
                 <FieldSet label="Enter Login Details">
+                    {isDev && <Field label="Role">
+                        <select
+                            {...register("role", {
+                                required: "Role is Required"
+                            })}
+                            className="p-2 border rounded-md w-full"
+                            onChange={handleRoleChange}
+                        >
+                            <option value="">Select role</option>
+                            <option value="admin">Admin</option>
+                            <option value="student">Student</option>
+                            <option value="teacher">Teacher</option>
+                        </select>
+                    </Field>}
                     <Field label="Email" error={errors.email}>
                         <input
                             {...register("email", {
@@ -47,7 +74,6 @@ const LoginForms = () => {
                             })}
                             className={`p-2 border box-border w-75 rounded-md ${errors.email ? "border-red-600" : "border-gray-200"}`}
                             type="email"
-                            name="email"
                             id="email"
                             placeholder="Enter email address"
                         />
@@ -65,7 +91,6 @@ const LoginForms = () => {
                                 })}
                             className={`p-2 border box-border w-75 rounded-md ${errors.password ? "border-red-600" : "border-gray-200"}`}
                             type="password"
-                            name="password"
                             id="password"
                             placeholder="Enter Password"
                         />
