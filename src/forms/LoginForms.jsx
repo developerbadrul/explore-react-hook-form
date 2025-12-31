@@ -13,7 +13,6 @@ const LoginForms = () => {
         setValue,
         setError,
     } = useForm();
-
     const onSubmit = data => {
 
         const user = {
@@ -51,13 +50,14 @@ const LoginForms = () => {
 
     return (
         <div className="flex flex-col justify-center items-center">
-            <form onSubmit={handleSubmit(onSubmit)}>
+            <form className="w-3/12" onSubmit={handleSubmit(onSubmit)}>
                 <FieldSet label="Enter Login Details">
-                    {isDev && <Field label="Role">
+                    {isDev && <Field label="Select Role">
                         <select
                             {...register("role", {
                                 required: "Role is Required"
                             })}
+                            id="role"
                             className="p-2 border rounded-md w-full"
                             onChange={handleRoleChange}
                         >
