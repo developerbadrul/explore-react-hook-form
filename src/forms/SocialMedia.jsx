@@ -16,9 +16,6 @@ const SocialMedia = () => {
     })
 
 
-    // console.log(fields);
-    // console.log(errors?.socials);
-
     return (
         <>
             {
@@ -36,7 +33,7 @@ const SocialMedia = () => {
                             />
                         </Field>
 
-                        <Field label="Social URL" error={errors?.socials?.[index]?.url}>
+                        <Field label="Social URL" error={errors?.socials?.[index].url}>
                             <input
                                 {...register(`socials.${index}.url`, {
                                     required: "Mandatory Field"
